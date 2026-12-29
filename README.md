@@ -1,13 +1,15 @@
 # numguard
 
-**A zero-dependency checker for numeric value membership in generated drafts, with banned-phrase and required-fact checks.**
+**Both percentages add up. Only one matches the source.** In the [synthetic trial example](cases/ae_overview.json), 19 of 24 participants reported an adverse event, or 79.2%. The draft says 18 of 24, or 75.0%. Checking the arithmetic alone would miss the substitution.
+
+`numguard` compares recognized numbers in a draft with an explicit set of facts, flags prohibited phrases and identifies missing required figures. Run the example in Python, write cases in JSON or export results for continuous integration.
 
 [![Continuous integration](https://github.com/patrickiben/numguard/actions/workflows/ci.yml/badge.svg)](https://github.com/patrickiben/numguard/actions/workflows/ci.yml)
 &nbsp;·&nbsp; Python ≥ 3.9 &nbsp;·&nbsp; zero runtime dependencies &nbsp;·&nbsp; MIT
 
 [Run the example](#quickstart-no-install-no-dependencies) · [Python API](#programmatic-use) · [Test cases](#declarative-test-cases) · [HTTP service](https://github.com/patrickiben/guarded-llm-service) · [Tool-use checks](https://github.com/patrickiben/tool-grounded-agent)
 
-`numguard` deterministically checks recognized numeric tokens in a draft against an explicit fact set, flags listed banned phrases, and verifies required fact values. The model writes prose; the checker provides a review signal, and a qualified human signs the output.
+The checker gives a reviewer a list of discrepancies. A qualified human reviews the interpretation and signs the final text.
 
 > **Scope:** numeric membership is not factual correctness. Units, sentence attribution, spelled-out numbers, completeness, and qualitative meaning remain unverified. For example, a count of 19 can still be misused as `19%`. Signed decimals, leading decimals and scientific notation are supported; malformed formats fail. See [the numeric contract](NUMERIC_CONTRACT.md) and the executable known-gap tests before using the verdict.
 
@@ -138,7 +140,7 @@ The CLI exits 0 when every record matches its expected verdict, and 1 otherwise.
 - **The validator is deterministic.** Numeric membership and phrase checks live in code that can be read, tested, and audited.
 - **Reject invalid contracts.** A draft passes only the implemented checks; invalid configuration raises an error. A passing report does not approve the draft for release.
 - **Human-in-the-loop by design.** `numguard` gates a draft; it never approves one for release.
-- **Zero dependencies, everything runs.** Pure standard library; `python selftest.py` works on a clean machine. Every file parses; the suite is green in CI.
+- **Standard library only.** Run `python selftest.py` to check the examples on a clean Python installation.
 - **Synthetic data only.** The bundled example is a synthetic CP-101 study — no real or proprietary data.
 
 ---
@@ -179,7 +181,7 @@ This is the working core of a larger evaluation track:
 
 ## Status & honesty note
 
-`numguard` is a **working proof-of-concept**, not validated software for production regulatory use. The core checks run and are tested; the bundled data is synthetic. It demonstrates a safety *pattern* — deterministic grounding of LLM output — that I believe regulated AI needs. Use it as a starting point, not a finished compliance tool.
+The bundled data are synthetic. This proof of concept illustrates one part of a review process. It has no validation for regulatory use.
 
 ## License
 
