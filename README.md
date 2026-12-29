@@ -2,8 +2,10 @@
 
 **A zero-dependency checker for numeric value membership in generated drafts, with banned-phrase and required-fact checks.**
 
-![ci](https://github.com/patrickiben/numguard/actions/workflows/ci.yml/badge.svg)
+[![Continuous integration](https://github.com/patrickiben/numguard/actions/workflows/ci.yml/badge.svg)](https://github.com/patrickiben/numguard/actions/workflows/ci.yml)
 &nbsp;·&nbsp; Python ≥ 3.9 &nbsp;·&nbsp; zero runtime dependencies &nbsp;·&nbsp; MIT
+
+[Run the example](#quickstart-no-install-no-dependencies) · [Python API](#programmatic-use) · [Test cases](#declarative-test-cases) · [HTTP service](https://github.com/patrickiben/guarded-llm-service) · [Tool-use checks](https://github.com/patrickiben/tool-grounded-agent)
 
 `numguard` deterministically checks recognized numeric tokens in a draft against an explicit fact set, flags listed banned phrases, and verifies required fact values. The model writes prose; the checker provides a review signal, and a qualified human signs the output.
 
