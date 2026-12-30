@@ -163,7 +163,14 @@ numguard/
 └── .github/workflows/ci.yml
 ```
 
-Run the tests with `python -m pytest -q` (or just `python selftest.py`). CI checks Python 3.9, 3.12 and 3.14, plus an isolated wheel import.
+For the full test suite, install the development dependencies from the repository root.
+
+```bash
+python -m pip install '.[dev]'
+python -m pytest -q
+```
+
+CI checks Python 3.9, 3.12 and 3.14, plus an isolated wheel import.
 
 ---
 
